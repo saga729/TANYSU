@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Premium Web Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Inter',sans-serif;
+}
+
+body{
+
+background:#050816;
+color:white;
+overflow-x:hidden;
+
+}
+
+/* ==========================
+BACKGROUND
+========================== */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+radial-gradient(circle at 20% 20%,#2563eb55 0%,transparent 25%),
+
+radial-gradient(circle at 80% 70%,#60a5fa33 0%,transparent 25%),
+
+linear-gradient(#050816,#081225);
+
+z-index:-2;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:100%;
+
+height:100%;
+
+background-image:
+
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+
+background-size:45px 45px;
+
+z-index:-1;
+
+}
+
+/* ==========================
+HEADER
+========================== */
+
+header{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:22px 8%;
+
+background:rgba(8,15,30,.7);
+
+backdrop-filter:blur(15px);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:30px;
+
+font-weight:800;
+
+color:#4ea4ff;
+
+letter-spacing:2px;
+
+}
+
+nav{
+
+display:flex;
+
+gap:30px;
+
+}
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+font-size:17px;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#60a5fa;
+
+}
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:120px 8% 60px;
+
+text-align:center;
+
+}
+
+.hero-content{
+
+max-width:900px;
+
+}
+
+.badge{
+
+display:inline-block;
+
+padding:10px 22px;
+
+border-radius:30px;
+
+background:#0b1b40;
+
+border:1px solid #2563eb;
+
+margin-bottom:30px;
+
+color:#8dc5ff;
+
+font-size:15px;
+
+font-weight:600;
+
+}
+
+.hero h1{
+
+font-size:68px;
+
+line-height:1.15;
+
+margin-bottom:25px;
+
+font-weight:800;
+
+}
+
+.hero h1 span{
+
+color:#60a5fa;
+
+}
+
+.hero p{
+
+font-size:20px;
+
+color:#b9c7d8;
+
+line-height:1.8;
+
+margin-bottom:40px;
+
+}
+
+.buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+.btn{
+
+padding:17px 35px;
+
+border-radius:14px;
+
+font-weight:700;
+
+text-decoration:none;
+
+transition:.35s;
+
+}
+
+.btn-primary{
+
+background:#2563eb;
+
+color:white;
+
+}
+
+.btn-primary:hover{
+
+background:#1d4ed8;
+
+transform:translateY(-5px);
+
+box-shadow:0 0 25px #2563eb;
+
+}
+
+.btn-secondary{
+
+border:1px solid rgba(255,255,255,.15);
+
+background:rgba(255,255,255,.05);
+
+color:white;
+
+}
+
+.btn-secondary:hover{
+
+border-color:#60a5fa;
+
+transform:translateY(-5px);
+
+}
+/* ==========================
+   HERO
+========================== */
+
+.stats{
+
+margin-top:70px;
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:25px;
+
+}
+
+.stat-card{
+
+background:rgba(255,255,255,.05);
+
+padding:30px;
+
+border-radius:20px;
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.4s;
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 30px rgba(37,99,235,.45);
+
+border-color:#2563eb;
+
+}
+
+.stat-card h2{
+
+font-size:42px;
+
+color:#60a5fa;
+
+margin-bottom:10px;
+
+}
+
+.stat-card p{
+
+color:#cbd5e1;
+
+font-size:17px;
+
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+.hero h1{
+
+font-size:48px;
+
+}
+
+.stats{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+header{
+
+padding:20px;
+
+}
+
+nav{
+
+display:none;
+
+}
+
+.logo{
+
+font-size:24px;
+
+}
+
+.hero{
+
+padding:110px 25px 60px;
+
+}
+
+.hero h1{
+
+font-size:38px;
+
+}
+
+.hero p{
+
+font-size:17px;
+
+}
+
+.buttons{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.btn{
+
+width:100%;
+
+max-width:320px;
+
+text-align:center;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+WEB STUDIO
+
+</div>
+
+<nav>
+
+<a href="#">Басты бет</a>
+
+<a href="#services">Қызметтер</a>
+
+<a href="#portfolio">Портфолио</a>
+
+<a href="#contact">Байланыс</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="badge">
+
+🚀 Premium Website Development
+
+</div>
+
+<h1>
+
+Бизнесіңізді
+
+<span>Интернетке</span>
+
+шығарыңыз
+
+</h1>
+
+<p>
+
+Заманауи дизайн, жоғары жылдамдық және барлық құрылғыларға бейімделген кәсіби сайттар жасаймын.
+
+</p>
+
+<div class="buttons">
+
+<a href="#" class="btn btn-primary" onclick="openPopup(); return false;">
+📩 Тапсырыс беру
+</a>
+
+<a href="#" class="btn btn-secondary">
+
+💼 Жұмыстарымды көру
+
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+
+<h2>50+</h2>
+
+<p>Дайын жоба</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>100%</h2>
+
+<p>Мобильді бейімделу</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>24/7</h2>
+
+<p>Қолдау көрсету</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ==========================
+        ҚЫЗМЕТТЕР
+========================== -->
+
+<section class="services" id="services">
+
+    <h2 class="section-title">Біздің қызметтер</h2>
+
+    <p class="section-text">
+        Сізге заманауи әрі кәсіби веб-сайттарды жылдам жасап береміз.
+    </p>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="icon">🌐</div>
+            <h3>Бизнес сайты</h3>
+            <p>Компанияңызға арналған заманауи веб-сайт.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🛒</div>
+            <h3>Интернет дүкен</h3>
+            <p>Онлайн тауар сатуға арналған дүкен.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">📱</div>
+            <h3>Landing Page</h3>
+            <p>Жарнамалық бір беттік сайт.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🎨</div>
+            <h3>UI / UX Дизайн</h3>
+            <p>Әдемі және ыңғайлы интерфейс.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">⚡</div>
+            <h3>Жоғары жылдамдық</h3>
+            <p>Өте тез ашылатын веб-сайттар.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🛠</div>
+            <h3>Қолдау</h3>
+            <p>Сайт дайын болғаннан кейін де көмек.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.services{
+padding:100px 8%;
+background:#08111f;
+}
+
+.section-title{
+text-align:center;
+font-size:45px;
+margin-bottom:15px;
+color:white;
+}
+
+.section-text{
+text-align:center;
+color:#bfc8d8;
+font-size:18px;
+margin-bottom:60px;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.service-card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:20px;
+
+padding:35px;
+
+text-align:center;
+
+transition:.4s;
+
+backdrop-filter:blur(10px);
+
+}
+
+.service-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 0 30px rgba(37,99,235,.5);
+
+border-color:#2563eb;
+
+}
+
+.icon{
+
+font-size:55px;
+
+margin-bottom:20px;
+
+}
+
+.service-card h3{
+
+margin-bottom:15px;
+
+font-size:24px;
+
+}
+
+.service-card p{
+
+color:#cbd5e1;
+
+line-height:1.7;
+
+}
+
+@media(max-width:768px){
+
+.section-title{
+
+font-size:35px;
+
+}
+
+}
+
+</style>
+<!-- POPUP -->
+<div id="orderPopup" class="popup">
+    <div class="popup-content">
+
+        <span class="close" onclick="closePopup()">&times;</span>
+
+        <h2>📩 Тапсырыс беру</h2>
+
+        <p>Сайтқа тапсырыс беру үшін WhatsApp арқылы хабарласыңыз.</p>
+    <a href="https://wa.me/77770608141?text=Сәлеметсіз%20бе!%20Маған%20сайт%20жасату%20керек."
+     target="_blank"
+     rel="noopener noreferrer"
+     class="wa-btn">
+     💬 WhatsApp-қа өту
+    </a>
+
+    </div>
+</div>
+
+<style>
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.75);
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.popup-content{
+background:#0f172a;
+padding:40px;
+border-radius:20px;
+text-align:center;
+max-width:420px;
+width:90%;
+border:2px solid #2563eb;
+animation:popup .3s;
+}
+
+@keyframes popup{
+
+from{
+transform:scale(.7);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+.close{
+
+position:absolute;
+margin-left:160px;
+margin-top:-20px;
+font-size:35px;
+cursor:pointer;
+color:white;
+
+}
+
+.wa-btn{
+
+display:inline-block;
+margin-top:20px;
+padding:16px 35px;
+background:#25D366;
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+transition:.3s;
+
+}
+
+.wa-btn:hover{
+
+transform:scale(1.05);
+
+}
+
+</style>
+
+<script>
+
+function openPopup(){
+
+document.getElementById("orderPopup").style.display="flex";
+
+}
+
+function closePopup(){
+
+document.getElementById("orderPopup").style.display="none";
+
+}
+
+window.onclick=function(event){
+
+const popup=document.getElementById("orderPopup");
+
+if(event.target===popup){
+
+popup.style.display="none";
+
+}
+
+}
+
+
+</script>
